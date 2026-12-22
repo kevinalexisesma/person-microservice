@@ -1,0 +1,24 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: "person-microservice"
+  devtools:
+    add-properties: false
+  datasource:
+    url: "${DB_URL}"
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: "validate"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health"
+  endpoint:
+    health:
+      probes:
+        enabled: true
