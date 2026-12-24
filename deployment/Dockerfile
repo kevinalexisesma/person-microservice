@@ -1,11 +1,8 @@
-FROM eclipse-temurin:25-jdk-alpine
-# NOTE: If the Java base image already provides the user and its permissions, remove this line
+FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 WORKDIR /app
 COPY person-microservice.jar person-microservice.jar
-# NOTE: If the Java base image already provides the user and its permissions, remove this line
 RUN chown -R appuser:appgroup /app
 ENV JAVA_OPTS="-XX:+UseCompactObjectHeaders -XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError -Djava.security.egd=file:/dev/./urandom"
-# Replace with a non-root user to avoid running the container with excessive privileges
 USER appuser
-ENTRYPOINT [ "/bin/sh", "-c", "/opt/java/openjdk/bin/java $JAVA_OPTS  -jar /app/person-microservice.jar" ]
+ENTRYPOINT [ "/bin/sh", "-c", "exec /opt/java/openjdk/bin/java $JAVA_OPTS -jar /app/person-microservice.jar" ]
