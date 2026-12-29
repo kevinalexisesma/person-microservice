@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: person-microservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: person-microservice
+  template:
+    metadata:
+      labels:
+        app: person-microservice
+    spec:
+      containers:
+        - name: person-microservice
+          image: person-microservice:hu6
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: person-config
+            - secretRef:
+                name: person-secret
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080

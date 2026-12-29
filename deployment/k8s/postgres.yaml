@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: person-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: person-db
+  template:
+    metadata:
+      labels:
+        app: person-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: persons
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: person-config
+                  key: DB_USERNAME
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: person-secret
+                  key: DB_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: person-db
+spec:
+  selector:
+    app: person-db
+  ports:
+    - port: 5432
