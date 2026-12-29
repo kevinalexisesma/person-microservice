@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: person-config
+data:
+  DB_URL: jdbc:postgresql://person-db:5432/persons
+  DB_USERNAME: person_app

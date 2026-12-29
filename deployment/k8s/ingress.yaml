@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: person-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/v1/persons
+            pathType: Prefix
+            backend:
+              service:
+                name: person-microservice
+                port:
+                  number: 80
